@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Compressor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <section class="card left">
+      <div class="hero">
+        <div>
+          <h1>Smart Image Compressor</h1>
+          <p>
+            PNG yoki JPEG rasmlarni kerakli hajmga yaqinlashtirib siqadi. Preview bor, target KB bor, natijani yuklab olish bor.
+            Asosiy fokus: sifatni iloji boricha saqlab qolish. Juda katta rasmdan juda kichik hajmga tushganda esa biroz yo‘qotish bo‘lishi tabiiy.
+            Shu sabab algoritm sifat va o‘lcham o‘rtasidagi eng yaxshi muvozanatni qidiradi.
+          </p>
+        </div>
+        <div class="badge">created by shokh</div>
+      </div>
+
+      <div class="upload-box" id="dropZone" aria-label="Rasm yuklash maydoni">
+        <input type="file" id="fileInput" accept="image/png,image/jpeg,image/jpg,image/webp" />
+        <div class="upload-icon">↑</div>
+        <h2>Rasmni tanlang yoki tashlab yuboring</h2>
+        <p>
+          PNG, JPEG, JPG, WEBP qo‘llanadi. Aniq target size kerak bo‘lsa, odatda JPEG yoki WEBP eng yaxshi ishlaydi.
+          PNG uchun exact target har doim ham real bo‘lmaydi.
+        </p>
+        <div class="controls upload-actions">
+          <button type="button" class="secondary" id="pickFileBtn">Fayl tanlash</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label for="targetKb">Kerakli hajm (KB)</label>
+          <input id="targetKb" type="number" min="1" step="1" value="55" placeholder="Masalan: 55" />
+        </div>
+
+        <div class="field">
+          <label for="outputFormat">Chiqish formati</label>
+          <select id="outputFormat">
+            <option value="auto">Auto (tavsiya)</option>
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/webp">WEBP</option>
+            <option value="image/png">PNG</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="maxWidth">Maksimal kenglik (px)</label>
+          <input id="maxWidth" type="number" min="100" step="10" value="2000" />
+        </div>
+
+        <div class="field">
+          <label for="backgroundColor">PNG alpha uchun fon</label>
+          <select id="backgroundColor">
+            <option value="#ffffff">Oq fon</option>
+            <option value="#f7fbff">Yumshoq oq-ko‘k</option>
+            <option value="#000000">Qora fon</option>
+            <option value="transparent">Transparent (PNG bo‘lsa)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="primary" id="compressBtn" disabled>Compress qilish</button>
+        <button class="secondary" id="resetBtn">Tozalash</button>
+      </div>
+
+      <div class="status" id="statusBox">Rasm yuklangandan keyin kompress tugmasi faollashadi.</div>
+
+      <div class="download-wrap">
+        <button type="button" id="downloadBtn" class="download-link" hidden>Natijani yuklab olish</button>
+      </div>
+
+      <div class="hint">
+        <strong>Eslatma:</strong> 512 KB dan 55 KB ga tushirish mumkin, lekin “umuman sifat o‘zgarmasin” degan narsa amalda har doim ham chiqmaydi.
+        Kod eng yaqin yaxshi natijani topishga harakat qiladi.
+      </div>
+    </section>
+
+    <section class="card right">
+      <div class="preview-wrap">
+        <div class="stats">
+          <div class="stat">
+            <small>Original</small>
+            <strong id="originalSize">—</strong>
+          </div>
+          <div class="stat">
+            <small>Target</small>
+            <strong id="targetSizeStat">55 KB</strong>
+          </div>
+          <div class="stat">
+            <small>Compressed</small>
+            <strong id="compressedSize">—</strong>
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-header">
+            <div class="preview-title">Original Preview</div>
+            <div class="pill" id="originalMeta">No file</div>
+          </div>
+          <div class="canvas-zone" id="originalPreview">
+            <div class="placeholder">Hali rasm yuklanmagan</div>
+          </div>
+          <div class="meta-row" id="originalInfo"></div>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-header">
+            <div class="preview-title">Compressed Preview</div>
+            <div class="pill" id="compressedMeta">Waiting...</div>
+          </div>
+          <div class="canvas-zone" id="compressedPreview">
+            <div class="placeholder">Natija shu yerda ko‘rinadi</div>
+          </div>
+          <div class="meta-row" id="compressedInfo"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
